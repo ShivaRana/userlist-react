@@ -1,7 +1,8 @@
 import React from 'react';
+import { FemaleAvatar, MaleAvatar } from './Avatar';
 
-export const UserTable = ({userList}) => {
-    console.log(userList);
+export const UserTable = ({ userList }) => {
+  console.log(userList);
 
   return (
     <div className="mt-5 shadow-lg p-2 rounded">
@@ -18,8 +19,10 @@ export const UserTable = ({userList}) => {
           {userList.map((user, i) => (
             <tr key={i}>
               <th scope="row">{i + 1}</th>
-              <td>{""}</td>
-              <td>{user.name}</td>
+              <td>{user.gender === 'm' ? <MaleAvatar /> : <FemaleAvatar />}</td>
+              <td style={{ color: user.gender === 'm' ? 'blue' : 'pink' }}>
+                {user.name}
+              </td>
               <td>{user.gender}</td>
             </tr>
           ))}
