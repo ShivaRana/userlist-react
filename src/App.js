@@ -1,10 +1,13 @@
 import './App.css';
+import { UserForm } from './components/UserForm';
+import { UserTable } from './components/UserTable';
 
-function App() {
+const App = () => {
   return (
     <div>
-      Welcome
-      <button className='btn btn-primary'>Hello</button>
+      <UserForm />
+
+      {/* <UserTable /> */}
     </div>
   );
 }
