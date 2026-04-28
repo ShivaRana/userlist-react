@@ -4,10 +4,11 @@ import { UserTable } from './components/UserTable';
 
 const App = () => {
   return (
-    <div>
+    <div className="container pt-4">
+      <h2 className='text-center'>User List</h2>
+      <hr />
       <UserForm />
-
-      {/* <UserTable /> */}
+      <UserTable />
     </div>
   );
 }
