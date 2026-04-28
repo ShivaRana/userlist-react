@@ -1,6 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 export const UserForm = () => {
+  const [user, setUser] = useState({});
+
+  const handleOnChange = (e) => {
+    const { name, value } = e.target;
+    console.log(name, value);
+    setUser({ ...user, [name]: value });
+  };
+
   return (
     <div className="w-50 shadow-lg p-3 m-auto mt-5">
       <form action="">
@@ -12,8 +20,9 @@ export const UserForm = () => {
               className="form-select"
               required
               defaultValue=""
+              onChange={handleOnChange}
             >
-              <option selected>Choose...</option>
+              <option value="">Choose...</option>
               <option value="m">Male</option>
               <option value="f">Female</option>
             </select>
@@ -26,6 +35,7 @@ export const UserForm = () => {
               placeholder="User name"
               aria-label="User name"
               required
+              onChange={handleOnChange}
             />
           </div>
           <div className="col-md-3 d-grid">
